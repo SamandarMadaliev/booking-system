@@ -1,0 +1,57 @@
+# Compiled Object files, libraries and binaries
+*.a
+*.o
+*.so
+*.dll
+*.exe
+*.obj
+
+# Database file
+*.db
+api.db
+# Build output directories and files
+/bin/
+/pkg/
+/build/
+
+# Mac Specific Files 🍎
+.DS_Store
+.Trashes
+Icon?
+._*
+
+# IDE and Editor Files ⚙️
+#
+# IntelliJ/GoLand
+.idea/
+*.iws
+*.iml
+*.ipr
+out/
+
+# VS Code
+.vscode/
+
+# Atom
+.atom/
+
+# Vim/NeoVim
+*~
+*.swp
+.netrwhist
+tags
+
+# Emacs
+\#*
+*.elc
+.abbrev_defs
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Temporary files
+/tmp/
+
+# External Dependencies (for modern Go Modules, these are usually committed)
+# vendor/
