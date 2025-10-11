@@ -5,7 +5,7 @@
 *.dll
 *.exe
 *.obj
-
+.env
 # Database file
 *.db
 api.db

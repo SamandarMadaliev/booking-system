@@ -1,6 +1,7 @@
 package models
 
 import (
+	"fmt"
 	"time"
 
 	"github.com/SamandarMadaliev/booking-system/database"
@@ -12,16 +13,15 @@ type Event struct {
 	Description string    `json:"description" binding:"required"`
 	Location    string    `json:"location" binding:"required"`
 	DateTime    time.Time `json:"date_time" binding:"required"`
-	UserId      int       `json:"user_id"`
+	UserId      int64     `json:"user_id"`
 }
 
-var events = []Event{}
-
-func (e Event) Save() error {
+func (e *Event) Save() error {
 	query := `
 	INSERT INTO events (name, description, location, date_time, user_id)
 	VALUES (?, ?, ?, ?, ?)
 	`
+	fmt.Println(e)
 	stmt, err := database.DB.Prepare(query)
 	if err != nil {
 		return err
@@ -100,5 +100,22 @@ func (e Event) Update() error {
 func (e Event) Delete() error {
 	query := "DELETE FROM events WHERE id=?"
 	_, err := database.DB.Exec(query, e.Id)
+	return err
+}
+
+func (e Event) RegisterUser(userId int64) error {
+	query := "INSERT INTO registrations (user_id, event_id) VALUES (?, ?)"
+	stmt, err := database.DB.Prepare(query)
+	if err != nil {
+		return err
+	}
+	defer stmt.Close()
+	_, err = stmt.Exec(userId, e.Id)
+	return err
+}
+
+func (e Event) CancelRegistration(userId int64) error {
+	query := "DELETE FROM registrations WHERE user_id=? AND event_id=?"
+	_, err := database.DB.Exec(query, userId, e.Id)
 	return err
 }
